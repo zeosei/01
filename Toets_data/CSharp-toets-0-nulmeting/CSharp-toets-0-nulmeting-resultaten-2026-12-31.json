@@ -1,0 +1,745 @@
+{
+  "rapportversie": "1.0",
+  "toets_id": "csharp-toets-0-nulmeting-v1",
+  "toets": "C# — Toets 0: nulmeting",
+  "gestart_op": "2026-12-31T00:31:49.719Z",
+  "afgerond_op": "2026-12-31T00:41:14.036Z",
+  "aantal_vragen": 22,
+  "aantal_juist": 15,
+  "score_percentage": 68.2,
+  "soort": "nulmeting",
+  "streefnorm_percentage": null,
+  "streefnorm_gehaald": null,
+  "beoordelingsregel": "Elke vraag maximaal één punt. Meerdere antwoorden zijn alleen correct bij exacte overeenkomst met de volledige juiste set. Niet beantwoord en weet ik niet: nul punten.",
+  "per_kennisgebied": [
+    {
+      "kennisgebied": "Variabelen en gegevenstypen",
+      "juist": 4,
+      "totaal": 4,
+      "percentage": 100,
+      "fout": 0,
+      "weet_ik_niet": 0,
+      "niet_beantwoord": 0,
+      "twijfel": 0
+    },
+    {
+      "kennisgebied": "Console en invoer",
+      "juist": 3,
+      "totaal": 4,
+      "percentage": 75,
+      "fout": 1,
+      "weet_ik_niet": 0,
+      "niet_beantwoord": 0,
+      "twijfel": 0
+    },
+    {
+      "kennisgebied": "Voorwaarden en programmalogica",
+      "juist": 2,
+      "totaal": 4,
+      "percentage": 50,
+      "fout": 2,
+      "weet_ik_niet": 0,
+      "niet_beantwoord": 0,
+      "twijfel": 0
+    },
+    {
+      "kennisgebied": "Herhaling en loops",
+      "juist": 4,
+      "totaal": 4,
+      "percentage": 100,
+      "fout": 0,
+      "weet_ik_niet": 0,
+      "niet_beantwoord": 0,
+      "twijfel": 0
+    },
+    {
+      "kennisgebied": "Rekenen met C#",
+      "juist": 1,
+      "totaal": 3,
+      "percentage": 33.3,
+      "fout": 2,
+      "weet_ik_niet": 0,
+      "niet_beantwoord": 0,
+      "twijfel": 0
+    },
+    {
+      "kennisgebied": "Collecties en methoden",
+      "juist": 1,
+      "totaal": 3,
+      "percentage": 33.3,
+      "fout": 1,
+      "weet_ik_niet": 1,
+      "niet_beantwoord": 0,
+      "twijfel": 0
+    }
+  ],
+  "antwoorden_per_vraag": [
+    {
+      "vraagnummer": 1,
+      "vraag_id": "q01",
+      "kennisgebied": "Variabelen en gegevenstypen",
+      "vraagtype": "meerkeuze",
+      "vraag": "Welk gegevenstype is het geschiktst voor een variabele die aangeeft of een betaling is voltooid?",
+      "code": null,
+      "antwoordopties": [
+        "decimal",
+        "string",
+        "bool",
+        "int"
+      ],
+      "gekozen_indices": [
+        2
+      ],
+      "gekozen_antwoord": [
+        "bool"
+      ],
+      "juiste_indices": [
+        2
+      ],
+      "juiste_antwoord": [
+        "bool"
+      ],
+      "status": "goed",
+      "correct": true,
+      "twijfel": false,
+      "uitleg": "Een bool kan true of false bevatten; geschikt voor een ja/nee-status."
+    },
+    {
+      "vraagnummer": 2,
+      "vraag_id": "q02",
+      "kennisgebied": "Variabelen en gegevenstypen",
+      "vraagtype": "meerkeuze",
+      "vraag": "Welke waarde verschijnt in de console?",
+      "code": "int voorraad = 8;\nint verkocht = 3;\nvoorraad = voorraad - verkocht;\nConsole.WriteLine(voorraad);",
+      "antwoordopties": [
+        "8",
+        "5",
+        "3",
+        "11"
+      ],
+      "gekozen_indices": [
+        1
+      ],
+      "gekozen_antwoord": [
+        "5"
+      ],
+      "juiste_indices": [
+        1
+      ],
+      "juiste_antwoord": [
+        "5"
+      ],
+      "status": "goed",
+      "correct": true,
+      "twijfel": false,
+      "uitleg": "8 - 3 is 5. Met = wijs je de berekende waarde opnieuw toe aan voorraad."
+    },
+    {
+      "vraagnummer": 3,
+      "vraag_id": "q03",
+      "kennisgebied": "Variabelen en gegevenstypen",
+      "vraagtype": "meerdere_antwoorden",
+      "vraag": "Welke declaraties zijn geldig in C#?",
+      "code": null,
+      "antwoordopties": [
+        "int aantal = 6;",
+        "bool actief = \"true\";",
+        "string omschrijving = \"Huur\";",
+        "decimal saldo = 125.50m;",
+        "int maand = 2.5;"
+      ],
+      "gekozen_indices": [
+        0,
+        2,
+        3
+      ],
+      "gekozen_antwoord": [
+        "int aantal = 6;",
+        "string omschrijving = \"Huur\";",
+        "decimal saldo = 125.50m;"
+      ],
+      "juiste_indices": [
+        0,
+        2,
+        3
+      ],
+      "juiste_antwoord": [
+        "int aantal = 6;",
+        "string omschrijving = \"Huur\";",
+        "decimal saldo = 125.50m;"
+      ],
+      "status": "goed",
+      "correct": true,
+      "twijfel": false,
+      "uitleg": "int bevat gehele getallen, string bevat tekst en het achtervoegsel m maakt 125.50 een decimal. Een bool krijgt true of false zonder aanhalingstekens; 2.5 kan niet impliciet naar int."
+    },
+    {
+      "vraagnummer": 4,
+      "vraag_id": "q04",
+      "kennisgebied": "Variabelen en gegevenstypen",
+      "vraagtype": "meerkeuze",
+      "vraag": "Welke uitvoer geeft deze code?",
+      "code": "string categorie = \"Boodschappen\";\nint aantal = 2;\nConsole.WriteLine($\"{categorie}: {aantal}\");",
+      "antwoordopties": [
+        "categorie: aantal",
+        "Boodschappen: aantal",
+        "Boodschappen2",
+        "Boodschappen: 2"
+      ],
+      "gekozen_indices": [
+        3
+      ],
+      "gekozen_antwoord": [
+        "Boodschappen: 2"
+      ],
+      "juiste_indices": [
+        3
+      ],
+      "juiste_antwoord": [
+        "Boodschappen: 2"
+      ],
+      "status": "goed",
+      "correct": true,
+      "twijfel": false,
+      "uitleg": "Bij stringinterpolatie worden de expressies tussen accolades vervangen door hun waarden."
+    },
+    {
+      "vraagnummer": 5,
+      "vraag_id": "q05",
+      "kennisgebied": "Console en invoer",
+      "vraagtype": "meerkeuze",
+      "vraag": "Wat verschijnt in de console?",
+      "code": "Console.Write(\"A\");\nConsole.Write(\"B\");\nConsole.WriteLine(\"C\");",
+      "antwoordopties": [
+        "ABC op één regel",
+        "A, B en C op drie regels",
+        "Alleen C",
+        "AB op één regel en C op de volgende regel"
+      ],
+      "gekozen_indices": [
+        0
+      ],
+      "gekozen_antwoord": [
+        "ABC op één regel"
+      ],
+      "juiste_indices": [
+        0
+      ],
+      "juiste_antwoord": [
+        "ABC op één regel"
+      ],
+      "status": "goed",
+      "correct": true,
+      "twijfel": false,
+      "uitleg": "Write schrijft zonder regelovergang; WriteLine schrijft C en gaat daarna naar de volgende regel."
+    },
+    {
+      "vraagnummer": 6,
+      "vraag_id": "q06",
+      "kennisgebied": "Console en invoer",
+      "vraagtype": "meerkeuze",
+      "vraag": "Een gebruiker voert 07 in en drukt op Enter. Wat bevat code direct hierna?",
+      "code": "string? code = Console.ReadLine();",
+      "antwoordopties": [
+        "Het gehele getal 7",
+        "De booleaanse waarde true",
+        "De tekst \"07\"",
+        "De tekst \"7\""
+      ],
+      "gekozen_indices": [
+        2
+      ],
+      "gekozen_antwoord": [
+        "De tekst \"07\""
+      ],
+      "juiste_indices": [
+        2
+      ],
+      "juiste_antwoord": [
+        "De tekst \"07\""
+      ],
+      "status": "goed",
+      "correct": true,
+      "twijfel": false,
+      "uitleg": "Console.ReadLine() leest tekst; het voorloopnulletje blijft behouden. Er vindt geen automatische omzetting naar een getal plaats."
+    },
+    {
+      "vraagnummer": 7,
+      "vraag_id": "q07",
+      "kennisgebied": "Console en invoer",
+      "vraagtype": "meerkeuze",
+      "vraag": "De gebruiker typt 12 en drukt op Enter. Daarna typt de gebruiker 8 en drukt op Enter. Wat wordt afgedrukt?",
+      "code": "string? a = Console.ReadLine();\nstring? b = Console.ReadLine();\nConsole.WriteLine(a + b);",
+      "antwoordopties": [
+        "20",
+        "128",
+        "84",
+        "12 + 8"
+      ],
+      "gekozen_indices": [
+        0
+      ],
+      "gekozen_antwoord": [
+        "20"
+      ],
+      "juiste_indices": [
+        1
+      ],
+      "juiste_antwoord": [
+        "128"
+      ],
+      "status": "fout",
+      "correct": false,
+      "twijfel": false,
+      "uitleg": "Beide waarden zijn strings. De operator + voegt de teksten samen tot 128."
+    },
+    {
+      "vraagnummer": 8,
+      "vraag_id": "q08",
+      "kennisgebied": "Console en invoer",
+      "vraagtype": "meerkeuze",
+      "vraag": "De gebruiker voert abc in. Welke melding verschijnt?",
+      "code": "if (int.TryParse(Console.ReadLine(), out int aantal))\n    Console.WriteLine(\"Geldig\");\nelse\n    Console.WriteLine(\"Ongeldig\");",
+      "antwoordopties": [
+        "Geldig",
+        "Een getal 0 zonder melding",
+        "Er ontstaat altijd een exception",
+        "Ongeldig"
+      ],
+      "gekozen_indices": [
+        3
+      ],
+      "gekozen_antwoord": [
+        "Ongeldig"
+      ],
+      "juiste_indices": [
+        3
+      ],
+      "juiste_antwoord": [
+        "Ongeldig"
+      ],
+      "status": "goed",
+      "correct": true,
+      "twijfel": false,
+      "uitleg": "TryParse retourneert false voor abc. De else-tak wordt uitgevoerd."
+    },
+    {
+      "vraagnummer": 9,
+      "vraag_id": "q09",
+      "kennisgebied": "Voorwaarden en programmalogica",
+      "vraagtype": "meerkeuze",
+      "vraag": "Welke melding verschijnt?",
+      "code": "int keuze = 2;\nif (keuze == 1)\n    Console.WriteLine(\"Uitgave\");\nelse if (keuze == 2)\n    Console.WriteLine(\"Inkomst\");\nelse\n    Console.WriteLine(\"Onbekend\");",
+      "antwoordopties": [
+        "Uitgave",
+        "Inkomst",
+        "Onbekend",
+        "Uitgave en Inkomst"
+      ],
+      "gekozen_indices": [
+        1
+      ],
+      "gekozen_antwoord": [
+        "Inkomst"
+      ],
+      "juiste_indices": [
+        1
+      ],
+      "juiste_antwoord": [
+        "Inkomst"
+      ],
+      "status": "goed",
+      "correct": true,
+      "twijfel": false,
+      "uitleg": "De eerste voorwaarde is false, de tweede true. Alleen de passende tak wordt uitgevoerd."
+    },
+    {
+      "vraagnummer": 10,
+      "vraag_id": "q10",
+      "kennisgebied": "Voorwaarden en programmalogica",
+      "vraagtype": "meerdere_antwoorden",
+      "vraag": "Een menukeuze is uitsluitend geldig van 1 tot en met 4. Welke waarden maken deze voorwaarde waar?",
+      "code": "keuze >= 1 && keuze <= 4",
+      "antwoordopties": [
+        "0",
+        "1",
+        "4",
+        "5"
+      ],
+      "gekozen_indices": [
+        0,
+        1
+      ],
+      "gekozen_antwoord": [
+        "0",
+        "1"
+      ],
+      "juiste_indices": [
+        1,
+        2
+      ],
+      "juiste_antwoord": [
+        "1",
+        "4"
+      ],
+      "status": "fout",
+      "correct": false,
+      "twijfel": false,
+      "uitleg": "&& vereist dat beide voorwaarden waar zijn. De grenswaarden 1 en 4 horen bij het geldige bereik."
+    },
+    {
+      "vraagnummer": 11,
+      "vraag_id": "q11",
+      "kennisgebied": "Voorwaarden en programmalogica",
+      "vraagtype": "meerkeuze",
+      "vraag": "Welke voorwaarde is waar wanneer het bedrag negatief is OF wanneer de rekening geblokkeerd is?",
+      "code": null,
+      "antwoordopties": [
+        "bedrag < 0 && geblokkeerd",
+        "bedrag >= 0 || geblokkeerd",
+        "bedrag > 0 && !geblokkeerd",
+        "bedrag < 0 || geblokkeerd"
+      ],
+      "gekozen_indices": [
+        3
+      ],
+      "gekozen_antwoord": [
+        "bedrag < 0 || geblokkeerd"
+      ],
+      "juiste_indices": [
+        3
+      ],
+      "juiste_antwoord": [
+        "bedrag < 0 || geblokkeerd"
+      ],
+      "status": "goed",
+      "correct": true,
+      "twijfel": false,
+      "uitleg": "|| betekent OF. Minstens één van beide voorwaarden moet waar zijn."
+    },
+    {
+      "vraagnummer": 12,
+      "vraag_id": "q12",
+      "kennisgebied": "Voorwaarden en programmalogica",
+      "vraagtype": "waar_onwaar",
+      "vraag": "Bewering: de else-tak wordt uitgevoerd.",
+      "code": "bool isBetaald = false;\nif (!isBetaald)\n    Console.WriteLine(\"Open\");\nelse\n    Console.WriteLine(\"Betaald\");",
+      "antwoordopties": [
+        "Waar",
+        "Onwaar"
+      ],
+      "gekozen_indices": [
+        0
+      ],
+      "gekozen_antwoord": [
+        "Waar"
+      ],
+      "juiste_indices": [
+        1
+      ],
+      "juiste_antwoord": [
+        "Onwaar"
+      ],
+      "status": "fout",
+      "correct": false,
+      "twijfel": false,
+      "uitleg": "! draait de booleaanse waarde om. !false is true, dus de if-tak geeft Open weer."
+    },
+    {
+      "vraagnummer": 13,
+      "vraag_id": "q13",
+      "kennisgebied": "Herhaling en loops",
+      "vraagtype": "meerkeuze",
+      "vraag": "Hoe vaak wordt de tekst \"Menu\" afgedrukt?",
+      "code": "int teller = 0;\nwhile (teller < 3)\n{\n    Console.WriteLine(\"Menu\");\n    teller++;\n}",
+      "antwoordopties": [
+        "3 keer",
+        "2 keer",
+        "4 keer",
+        "Oneindig vaak"
+      ],
+      "gekozen_indices": [
+        0
+      ],
+      "gekozen_antwoord": [
+        "3 keer"
+      ],
+      "juiste_indices": [
+        0
+      ],
+      "juiste_antwoord": [
+        "3 keer"
+      ],
+      "status": "goed",
+      "correct": true,
+      "twijfel": false,
+      "uitleg": "De loop draait met teller 0, 1 en 2. Bij 3 is de voorwaarde false."
+    },
+    {
+      "vraagnummer": 14,
+      "vraag_id": "q14",
+      "kennisgebied": "Herhaling en loops",
+      "vraagtype": "meerkeuze",
+      "vraag": "Welke getallen worden achter elkaar afgedrukt?",
+      "code": "for (int i = 1; i <= 5; i += 2)\n{\n    Console.WriteLine(i);\n}",
+      "antwoordopties": [
+        "1, 2, 3, 4, 5",
+        "2, 4",
+        "1, 3, 5",
+        "1, 3"
+      ],
+      "gekozen_indices": [
+        2
+      ],
+      "gekozen_antwoord": [
+        "1, 3, 5"
+      ],
+      "juiste_indices": [
+        2
+      ],
+      "juiste_antwoord": [
+        "1, 3, 5"
+      ],
+      "status": "goed",
+      "correct": true,
+      "twijfel": false,
+      "uitleg": "De teller begint op 1, gaat telkens met 2 omhoog en 5 is inclusief."
+    },
+    {
+      "vraagnummer": 15,
+      "vraag_id": "q15",
+      "kennisgebied": "Herhaling en loops",
+      "vraagtype": "meerkeuze",
+      "vraag": "Wat gebeurt er als je deze loop uitvoert?",
+      "code": "int teller = 1;\nwhile (teller <= 3)\n{\n    Console.WriteLine(teller);\n}",
+      "antwoordopties": [
+        "Er verschijnt niets",
+        "1, 2, 3 verschijnt",
+        "De loop stopt automatisch bij 3",
+        "De waarde 1 wordt steeds opnieuw afgedrukt"
+      ],
+      "gekozen_indices": [
+        3
+      ],
+      "gekozen_antwoord": [
+        "De waarde 1 wordt steeds opnieuw afgedrukt"
+      ],
+      "juiste_indices": [
+        3
+      ],
+      "juiste_antwoord": [
+        "De waarde 1 wordt steeds opnieuw afgedrukt"
+      ],
+      "status": "goed",
+      "correct": true,
+      "twijfel": false,
+      "uitleg": "teller verandert niet. De voorwaarde blijft true en daardoor blijft de loop doorgaan, tenzij het programma van buitenaf wordt gestopt."
+    },
+    {
+      "vraagnummer": 16,
+      "vraag_id": "q16",
+      "kennisgebied": "Herhaling en loops",
+      "vraagtype": "meerkeuze",
+      "vraag": "Wat is de uitvoer van deze code?",
+      "code": "int n = 0;\nwhile (n < 2)\n{\n    n++;\n    Console.WriteLine(n);\n}",
+      "antwoordopties": [
+        "0, 1",
+        "1, 2",
+        "0, 1, 2",
+        "2, 3"
+      ],
+      "gekozen_indices": [
+        1
+      ],
+      "gekozen_antwoord": [
+        "1, 2"
+      ],
+      "juiste_indices": [
+        1
+      ],
+      "juiste_antwoord": [
+        "1, 2"
+      ],
+      "status": "goed",
+      "correct": true,
+      "twijfel": false,
+      "uitleg": "De teller wordt verhoogd voordat WriteLine wordt uitgevoerd."
+    },
+    {
+      "vraagnummer": 17,
+      "vraag_id": "q17",
+      "kennisgebied": "Rekenen met C#",
+      "vraagtype": "meerkeuze",
+      "vraag": "Wat is de waarde van saldo?",
+      "code": "decimal saldo = 250m - 3 * 20m + 15m;",
+      "antwoordopties": [
+        "4.955",
+        "175",
+        "205",
+        "215"
+      ],
+      "gekozen_indices": [
+        0
+      ],
+      "gekozen_antwoord": [
+        "4.955"
+      ],
+      "juiste_indices": [
+        2
+      ],
+      "juiste_antwoord": [
+        "205"
+      ],
+      "status": "fout",
+      "correct": false,
+      "twijfel": false,
+      "uitleg": "C# berekent eerst de vermenigvuldiging: 3 * 20 = 60. Daarna 250 - 60 + 15 = 205."
+    },
+    {
+      "vraagnummer": 18,
+      "vraag_id": "q18",
+      "kennisgebied": "Rekenen met C#",
+      "vraagtype": "meerkeuze",
+      "vraag": "Wat is de waarde van deel?",
+      "code": "int deel = 23 / 5;",
+      "antwoordopties": [
+        "4",
+        "4,6",
+        "5",
+        "3"
+      ],
+      "gekozen_indices": [
+        2
+      ],
+      "gekozen_antwoord": [
+        "5"
+      ],
+      "juiste_indices": [
+        0
+      ],
+      "juiste_antwoord": [
+        "4"
+      ],
+      "status": "fout",
+      "correct": false,
+      "twijfel": false,
+      "uitleg": "Beide operanden zijn int, dus C# voert integerdeling uit. Het fractionele gedeelte vervalt."
+    },
+    {
+      "vraagnummer": 19,
+      "vraag_id": "q19",
+      "kennisgebied": "Rekenen met C#",
+      "vraagtype": "waar_onwaar",
+      "vraag": "Bewering: na uitvoering is gemiddeld gelijk aan 2,5.",
+      "code": "decimal gemiddeld = 5m / 2m;",
+      "antwoordopties": [
+        "Waar",
+        "Onwaar"
+      ],
+      "gekozen_indices": [
+        0
+      ],
+      "gekozen_antwoord": [
+        "Waar"
+      ],
+      "juiste_indices": [
+        0
+      ],
+      "juiste_antwoord": [
+        "Waar"
+      ],
+      "status": "goed",
+      "correct": true,
+      "twijfel": false,
+      "uitleg": "Door de decimal-operanden is dit een decimal-deling. Het resultaat is exact 2,5."
+    },
+    {
+      "vraagnummer": 20,
+      "vraag_id": "q20",
+      "kennisgebied": "Collecties en methoden",
+      "vraagtype": "meerkeuze",
+      "vraag": "Welke waarde wordt afgedrukt?",
+      "code": "int[] bedragen = { 7, 12, 4 };\nConsole.WriteLine(bedragen[1]);",
+      "antwoordopties": [
+        "7",
+        "3",
+        "12",
+        "4"
+      ],
+      "gekozen_indices": [
+        2
+      ],
+      "gekozen_antwoord": [
+        "12"
+      ],
+      "juiste_indices": [
+        2
+      ],
+      "juiste_antwoord": [
+        "12"
+      ],
+      "status": "goed",
+      "correct": true,
+      "twijfel": false,
+      "uitleg": "Een array gebruikt een index vanaf nul. Index 1 is het tweede element."
+    },
+    {
+      "vraagnummer": 21,
+      "vraag_id": "q21",
+      "kennisgebied": "Collecties en methoden",
+      "vraagtype": "meerkeuze",
+      "vraag": "Wat wordt afgedrukt?",
+      "code": "List<int> aantallen = new List<int> { 2, 4, 6 };\naantallen.Add(8);\nConsole.WriteLine(aantallen.Count);",
+      "antwoordopties": [
+        "20",
+        "4",
+        "3",
+        "8"
+      ],
+      "gekozen_indices": [
+        3
+      ],
+      "gekozen_antwoord": [
+        "8"
+      ],
+      "juiste_indices": [
+        1
+      ],
+      "juiste_antwoord": [
+        "4"
+      ],
+      "status": "fout",
+      "correct": false,
+      "twijfel": false,
+      "uitleg": "Add voegt een element toe. Count geeft het aantal elementen, niet hun som."
+    },
+    {
+      "vraagnummer": 22,
+      "vraag_id": "q22",
+      "kennisgebied": "Collecties en methoden",
+      "vraagtype": "meerkeuze",
+      "vraag": "Wat wordt afgedrukt als deze methode wordt aangeroepen?",
+      "code": "static int Totaal(int a, int b)\n{\n    return a + b;\n}\n\nConsole.WriteLine(Totaal(9, 6));",
+      "antwoordopties": [
+        "96",
+        "9",
+        "6",
+        "15"
+      ],
+      "gekozen_indices": null,
+      "gekozen_antwoord": [
+        "Weet ik nog niet"
+      ],
+      "juiste_indices": [
+        3
+      ],
+      "juiste_antwoord": [
+        "15"
+      ],
+      "status": "weet_ik_niet",
+      "correct": false,
+      "twijfel": false,
+      "uitleg": "De methode ontvangt 9 en 6, telt ze op en geeft 15 terug via return."
+    }
+  ]
+}

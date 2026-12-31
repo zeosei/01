@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>C# — Toets 0</title>
+<style>
+:root{
+ --bg:#f4f6f7;--surface:#fff;--soft:#f7f9fa;--ink:#172a2e;--muted:#607077;--border:#dce4e5;--accent:#007c70;--accent-strong:#006658;--accent-soft:#e6f4f0;--accent-border:#a6d9cd;--warn:#94601a;--warn-bg:#fff4df;--danger:#a7352c;--danger-bg:#fbeceb;--shadow:0 12px 35px rgba(30,52,58,.07);--code:#15282e;--code-ink:#e5f4ee;
+}
+@media(prefers-color-scheme:dark){
+ :root{--bg:#141918;--surface:#202725;--soft:#252e2b;--ink:#e7eeea;--muted:#a3b2ac;--border:#394742;--accent:#69d7bd;--accent-strong:#0d7868;--accent-soft:#1d443b;--accent-border:#3c8977;--warn:#efc37f;--warn-bg:#483921;--danger:#ffaea3;--danger-bg:#492927;--shadow:0 12px 35px rgba(0,0,0,.2);--code:#111817;--code-ink:#e5f4ee;}
+}
+*{box-sizing:border-box}
+html{min-height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible, input:focus-visible, summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--border)}
+.header-inner{max-width:1300px;padding:18px 34px;margin:auto;display:flex;align-items:center;gap:14px}
+.brand-icon{width:42px;height:42px;border:1px solid var(--border);border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.brand-icon svg{width:23px;height:23px}h1{font-size:20px;line-height:1.2;margin:0;font-weight:720;letter-spacing:-.4px}.brand-name{flex:1}
+.subhead{font-size:13px;color:var(--muted);margin:2px 0 0}.btn{border:1px solid var(--border);background:var(--surface);border-radius:9px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:650;transition:background .15s, border-color .15s;white-space:nowrap;min-height:43px}.btn:hover:not(:disabled){background:var(--soft);border-color:var(--accent-border)}
+.btn svg{width:17px;height:17px;flex:none}.primary{background:var(--accent-strong);color:white;border-color:var(--accent-strong)}.primary:hover:not(:disabled){background:#005a50;border-color:#005a50}.quiet{border-color:transparent;background:transparent}.danger{color:var(--danger)}.wrap{max-width:1260px;margin:0 auto;padding:32px 32px 60px}.intro{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin:0 0 24px}.intro h2{font-size:30px;font-weight:720;margin:0;line-height:1.25;letter-spacing:-.7px}.intro p{margin:8px 0 0;color:var(--muted);font-size:15px;max-width:790px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}.card{background:var(--surface);border:1px solid var(--border);border-radius:15px;box-shadow:var(--shadow);overflow:hidden}.quiz-card{padding:30px 32px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:650;color:var(--muted);margin-bottom:10px}.topline strong{color:var(--ink);font-weight:680}
+.progress{height:8px;background:var(--border);border-radius:20px;overflow:hidden}.progress-fill{background:var(--accent);height:100%;width:0;transition:width .20s;border-radius:20px}
+.question{margin:27px 0 18px;font-size:22px;line-height:1.38;font-weight:650;letter-spacing:-.25px}.format{margin:-6px 0 17px;color:var(--muted);font-size:14px}
+.source{margin:18px 0 22px;background:var(--code);color:var(--code-ink);padding:19px 22px;border-radius:10px;overflow:auto;tab-size:4;line-height:1.55;font:16px/1.65 "Cascadia Code",Consolas,"Liberation Mono",monospace;white-space:pre;position:relative}
+.options{display:flex;flex-direction:column;gap:11px;margin-top:8px}.option{min-height:62px;border:1px solid var(--border);background:var(--surface);border-radius:10px;display:flex;align-items:center;gap:13px;padding:14px 16px;cursor:pointer;transition:background .12s,border .12s;font-size:16px;line-height:1.45;overflow-wrap:anywhere;position:relative}
+.option:hover{border-color:var(--accent-border);background:var(--soft)}.option.selected{background:var(--accent-soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.option input{appearance:none;display:grid;place-content:center;margin:0;flex:none;width:21px;height:21px;border:1.5px solid var(--muted);border-radius:50%;background:var(--surface)}.option input[type="checkbox"]{border-radius:5px}.option input:checked{border-color:var(--accent)}.option input:checked::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--accent)}.option input[type="checkbox"]:checked::before{border-radius:2px}
+.option-text{flex:1;min-width:0}.option-letter{margin-left:auto;color:var(--muted);font-size:13px;font-weight:600;min-width:16px;text-align:right}.option-text code{font:15px/1.5 "Cascadia Code",Consolas,"Liberation Mono",monospace;overflow-wrap:anywhere}
+.toolsrow{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:20px;flex-wrap:wrap}.unknown{min-height:36px;font-size:14px;border:1px dashed var(--border);padding:8px 11px;border-radius:7px;background:transparent;color:var(--muted);font-weight:600}.unknown.on{color:var(--warn);background:var(--warn-bg);border-color:var(--warn)}.doubt{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer}.doubt input{width:18px;height:18px;accent-color:var(--accent)}.doubt input:disabled{opacity:.4}
+.navigation{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:22px;margin-top:28px;align-items:center}.navigation .btn{min-width:115px}.side{padding:23px;position:sticky;top:104px;box-shadow:none}.side h3{margin:0 0 3px;font-size:18px;font-weight:700;letter-spacing:-.3px}.side p{margin:0 0 16px;font-size:13px;color:var(--muted)}.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:4px 0 19px}.qno{width:100%;aspect-ratio:1;border:1px solid var(--border);border-radius:8px;background:var(--soft);font-size:14px;font-weight:600;position:relative}.qno:hover{border-color:var(--accent)}.qno.answered{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-border)}.qno.unknown-choice{color:var(--warn);background:var(--warn-bg);border-color:var(--warn)}.qno.current{border:2px solid var(--accent);box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--accent)}.qno.doubtful::after{content:"";position:absolute;right:4px;top:4px;width:6px;height:6px;background:var(--warn);border-radius:50%}
+.legend{display:grid;gap:7px;font-size:12px;color:var(--muted);padding:15px 0;border-top:1px solid var(--border)}.legend span{display:flex;align-items:center;gap:7px}.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;border:1px solid var(--border);background:var(--soft)}.legend .done{background:var(--accent-soft);border-color:var(--accent-border)}.legend .unk{background:var(--warn-bg);border-color:var(--warn)}.legend .unsure{border:0;background:var(--warn);border-radius:50%;width:8px;height:8px;margin:0 1.5px}.side .primary{width:100%;margin:7px 0 0}.storage{padding-top:12px;text-align:center;font-size:12px;color:var(--muted);line-height:1.35}.reset-link{display:block;width:100%;margin:6px 0 0;color:var(--muted);font-size:12px;padding:8px;background:transparent;border:0;text-decoration:underline}
+.footnote{color:var(--muted);font-size:13px;margin:22px 4px 0}.hidden,[hidden]{display:none!important}.status{margin-top:16px;font-size:13px;color:var(--muted)}.modal-bg{position:fixed;inset:0;background:#101b1a99;z-index:30;display:grid;place-items:center;padding:20px}.modal{max-width:500px;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:28px;box-shadow:var(--shadow)}.modal h2{font-size:21px;margin:0 0 10px}.modal p{margin:0 0 20px;color:var(--muted)}.modal-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.results-header{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:24px}.results-header h2{font-size:30px;line-height:1.25;margin:0 0 7px;letter-spacing:-.6px}.results-header p{margin:0;color:var(--muted)}.result-actions{display:flex;gap:9px;flex-wrap:wrap}.result-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;margin-bottom:24px}.result-card{padding:28px}.metric{font-size:52px;font-weight:750;color:var(--accent);line-height:1.2;letter-spacing:-2px;word-break:normal}.metric-label{color:var(--muted);font-size:15px}.small-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:23px 0}.stat{border:1px solid var(--border);background:var(--soft);border-radius:9px;padding:11px}.stat strong{font-size:19px;display:block}.stat span{font-size:12px;color:var(--muted)}.result-note{font-size:14px;margin:15px 0 0;color:var(--muted)}.result-card h3{margin:0 0 20px;font-size:19px}.topic-line{display:grid;gap:6px;margin:13px 0}.topic-label{display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:10px}.topic-label strong{white-space:nowrap}.topic-line .progress{height:7px}
+.review{padding:25px 28px}.review-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}.review-top h3{font-size:21px;margin:0}.review-filter{display:flex;gap:6px;flex-wrap:wrap}.filter{border:1px solid var(--border);background:var(--surface);border-radius:18px;padding:6px 12px;cursor:pointer;font-size:13px}.filter.active{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-border)}.review-item{border-top:1px solid var(--border);padding:18px 0}.review-item summary{display:flex;align-items:flex-start;gap:11px;cursor:pointer;list-style:none;padding:3px 0}.review-item summary::-webkit-details-marker{display:none}.review-item summary::after{content:"+";font-size:20px;color:var(--muted);margin-left:auto;line-height:1.2;flex:none}.review-item[open] summary::after{content:"−"}.pill{border-radius:20px;padding:4px 9px;font-size:12px;font-weight:700;white-space:nowrap}.pill.good{color:var(--accent);background:var(--accent-soft)}.pill.bad{color:var(--danger);background:var(--danger-bg)}.pill.undone{color:var(--warn);background:var(--warn-bg)}.review-num{font-size:14px;font-weight:700;line-height:1.5;color:var(--muted);width:29px;flex:none}.review-title{flex:1;font-size:15px;font-weight:650;line-height:1.4}.review-topic{font-size:12px;color:var(--muted);font-weight:400;margin-top:3px}.review-body{padding:16px 0 4px 40px}.review-body .source{font-size:14px;margin:4px 0 14px}.answer-line{margin:9px 0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.review-feedback{padding:14px 16px;border:1px solid var(--border);background:var(--soft);border-radius:8px;margin-top:13px;font-size:14px}.empty-review{padding:20px;color:var(--muted);text-align:center}.copy-note{margin-top:10px;font-size:13px;color:var(--muted)}.offline-note{font-size:13px;color:var(--muted);margin-top:17px}.noscript{margin:20px;background:#fff2df;padding:20px;color:#422c00}
+@media(max-width:900px){.wrap{padding:24px 20px 48px}.header-inner{padding:15px 20px}.layout{grid-template-columns:minmax(0,1fr) 235px;gap:15px}.quiz-card{padding:23px}.side{padding:16px}.numbers{gap:6px}.result-grid{gap:15px}.result-card{padding:22px}.source{font-size:14px;padding:16px}}
+@media(max-width:650px){.header-inner{padding:13px 15px}.brand-icon{width:36px;height:36px}.subhead{font-size:11px}h1{font-size:17px}.header .btn{font-size:12px;padding:8px 10px;min-height:38px}.wrap{padding:20px 14px 35px}.layout{grid-template-columns:1fr}.side{position:static}.numbers{grid-template-columns:repeat(8,1fr)}.quiz-card{padding:21px 17px}.question{font-size:19px}.option{font-size:15px;padding:12px;min-height:55px}.source{font-size:13px;padding:13px}.intro h2,.results-header h2{font-size:25px}.intro p{font-size:14px}.result-grid{grid-template-columns:1fr}.results-header{flex-direction:column;align-items:stretch}.review{padding:19px 16px}.review-body{padding-left:0}.review-item summary{gap:7px}.review-num{width:20px}.review-title{font-size:14px}.pill{font-size:11px}.result-actions .btn{flex:1}.navigation .btn{min-width:0}.toolsrow{gap:10px}.small-stats{gap:7px}.stat{padding:9px}}
+@media print{body{background:white;color:black}.header,.result-actions,.review-filter,.offline-note,.reset-link,.btn{display:none!important}.card{box-shadow:none;border:1px solid #bbb}.wrap{padding:0;width:100%}.result-grid{display:block}.result-card{break-inside:avoid;margin-bottom:10px}.review-item{break-inside:avoid}.review-item summary::after{display:none}.review-body{display:block}.metric{color:#111}}
+</style>
+</head>
+<body>
+<noscript><div class="noscript">Deze lokale toets heeft JavaScript nodig. Open het bestand in een moderne browser en schakel JavaScript in.</div></noscript>
+<header class="header">
+ <div class="header-inner">
+  <div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></svg></div>
+  <div class="brand-name"><h1>C# — Toets 0</h1><p class="subhead">Persoonlijk financieel beheersysteem</p></div>
+  <button class="btn" id="fullScreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg><span>Volledig scherm</span></button>
+ </div>
+</header>
+<main class="wrap">
+ <section id="quiz">
+  <div class="intro">
+   <div><h2>Nulmeting vóór les 1</h2><p>Beantwoord 22 vragen om jouw huidige C#-kennis in kaart te brengen. Er is geen slaaggrens voor deze nulmeting. Gebruik geen AI, zoekmachine of IDE. Weet je iets niet, geef dat gerust aan.</p></div>
+  </div>
+  <div class="layout">
+   <section class="card quiz-card" aria-labelledby="questionText">
+    <div class="topline"><strong id="questionCounter"></strong><span id="progressLabel"></span></div>
+    <div class="progress" role="progressbar" aria-label="Beantwoorde vragen" aria-valuemin="0" aria-valuemax="22" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
+    <h2 class="question" id="questionText" tabindex="-1"></h2>
+    <p class="format" id="formatText"></p>
+    <pre class="source" id="codeBox" hidden><code id="codeText"></code></pre>
+    <div class="options" id="options" role="group" aria-labelledby="questionText"></div>
+    <div class="toolsrow">
+     <button id="unknownBtn" class="unknown" type="button" aria-pressed="false">Weet ik nog niet</button>
+     <label class="doubt"><input type="checkbox" id="doubtCheck"> Ik twijfel over mijn antwoord</label>
+    </div>
+    <div class="navigation">
+     <button class="btn" id="prev" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>Vorige</button>
+     <button class="btn quiet" type="button" id="clear" title="Wis mijn keuze bij deze vraag">Wis antwoord</button>
+     <button class="btn primary" id="next" type="button">Volgende<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+   </section>
+   <aside class="card side" aria-label="Vragennavigatie">
+    <h3>Vragenoverzicht</h3><p id="sidebarSummary"></p>
+    <div class="numbers" id="numbers"></div>
+    <div class="legend"><span><i></i>Nog niet beantwoord</span><span><i class="done"></i>Beantwoord</span><span><i class="unk"></i>Weet ik nog niet</span><span><i class="unsure"></i>Twijfel gemarkeerd</span></div>
+    <button class="btn primary" id="submit" type="button">Toets afronden</button>
+    <div class="storage" id="storageStatus"></div>
+    <button class="reset-link" id="reset" type="button">Toets opnieuw beginnen</button>
+   </aside>
+  </div>
+  <p class="footnote">Er is geen tijdslimiet. Bij meerkeuze met meerdere juiste antwoorden telt een vraag alleen volledig mee als alle juiste opties zijn geselecteerd. Antwoorden en uitleg worden pas na afronding zichtbaar.</p>
+ </section>
+ <section id="results" hidden>
+  <div class="results-header">
+    <div><h2>Jouw nulmeting</h2><p>Download het resultatenrapport en stuur het terug in het C#-leertraject.</p></div>
+    <div class="result-actions"><button class="btn primary" id="download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Download resultaten</button><button class="btn" id="copyReport">Kopieer resultaten</button></div>
+  </div>
+  <div class="result-grid">
+    <section class="card result-card" id="summaryCard"></section>
+    <section class="card result-card"><h3>Resultaat per kennisgebied</h3><div id="topicResults"></div></section>
+  </div>
+  <section class="card review">
+    <div class="review-top"><h3>Antwoorden en uitleg</h3>
+      <div class="review-filter" id="filters"><button class="filter active" data-filter="all">Alle vragen</button><button class="filter" data-filter="incorrect">Fout / niet beantwoord</button><button class="filter" data-filter="doubt">Met twijfel</button></div>
+    </div>
+    <div id="reviewItems"></div>
+  </section>
+  <p class="offline-note">De toets werkt lokaal. Je antwoorden worden niet automatisch verzonden. Deel het gedownloade JSON-bestand hier voor een beoordeling per vraag.</p>
+  <div class="copy-note" id="copyNote" role="status"></div>
+  <button type="button" class="btn" id="restartResult" style="margin-top:17px">Nieuwe poging starten</button>
+ </section>
+</main>
+<div class="modal-bg" id="dialog" hidden>
+ <section class="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+  <h2 id="dialogTitle"></h2><p id="dialogText"></p>
+  <div class="modal-actions"><button class="btn" id="cancelDialog" type="button">Annuleren</button><button class="btn primary" id="confirmDialog" type="button"></button></div>
+ </section>
+</div>
+<script id="question-data" type="application/json">[{"id": "q01", "topic": "Variabelen en gegevenstypen", "type": "single", "question": "Welk gegevenstype is het geschiktst voor een variabele die aangeeft of een betaling is voltooid?", "code": null, "options": ["decimal", "string", "bool", "int"], "correct": [2], "feedback": "Een bool kan true of false bevatten; geschikt voor een ja/nee-status."}, {"id": "q02", "topic": "Variabelen en gegevenstypen", "type": "single", "question": "Welke waarde verschijnt in de console?", "code": "int voorraad = 8;\nint verkocht = 3;\nvoorraad = voorraad - verkocht;\nConsole.WriteLine(voorraad);", "options": ["8", "5", "3", "11"], "correct": [1], "feedback": "8 - 3 is 5. Met = wijs je de berekende waarde opnieuw toe aan voorraad."}, {"id": "q03", "topic": "Variabelen en gegevenstypen", "type": "multi", "question": "Welke declaraties zijn geldig in C#?", "code": null, "options": ["int aantal = 6;", "bool actief = \"true\";", "string omschrijving = \"Huur\";", "decimal saldo = 125.50m;", "int maand = 2.5;"], "correct": [0, 2, 3], "feedback": "int bevat gehele getallen, string bevat tekst en het achtervoegsel m maakt 125.50 een decimal. Een bool krijgt true of false zonder aanhalingstekens; 2.5 kan niet impliciet naar int."}, {"id": "q04", "topic": "Variabelen en gegevenstypen", "type": "single", "question": "Welke uitvoer geeft deze code?", "code": "string categorie = \"Boodschappen\";\nint aantal = 2;\nConsole.WriteLine($\"{categorie}: {aantal}\");", "options": ["categorie: aantal", "Boodschappen: aantal", "Boodschappen2", "Boodschappen: 2"], "correct": [3], "feedback": "Bij stringinterpolatie worden de expressies tussen accolades vervangen door hun waarden."}, {"id": "q05", "topic": "Console en invoer", "type": "single", "question": "Wat verschijnt in de console?", "code": "Console.Write(\"A\");\nConsole.Write(\"B\");\nConsole.WriteLine(\"C\");", "options": ["ABC op één regel", "A, B en C op drie regels", "Alleen C", "AB op één regel en C op de volgende regel"], "correct": [0], "feedback": "Write schrijft zonder regelovergang; WriteLine schrijft C en gaat daarna naar de volgende regel."}, {"id": "q06", "topic": "Console en invoer", "type": "single", "question": "Een gebruiker voert 07 in en drukt op Enter. Wat bevat code direct hierna?", "code": "string? code = Console.ReadLine();", "options": ["Het gehele getal 7", "De booleaanse waarde true", "De tekst \"07\"", "De tekst \"7\""], "correct": [2], "feedback": "Console.ReadLine() leest tekst; het voorloopnulletje blijft behouden. Er vindt geen automatische omzetting naar een getal plaats."}, {"id": "q07", "topic": "Console en invoer", "type": "single", "question": "De gebruiker typt 12 en drukt op Enter. Daarna typt de gebruiker 8 en drukt op Enter. Wat wordt afgedrukt?", "code": "string? a = Console.ReadLine();\nstring? b = Console.ReadLine();\nConsole.WriteLine(a + b);", "options": ["20", "128", "84", "12 + 8"], "correct": [1], "feedback": "Beide waarden zijn strings. De operator + voegt de teksten samen tot 128."}, {"id": "q08", "topic": "Console en invoer", "type": "single", "question": "De gebruiker voert abc in. Welke melding verschijnt?", "code": "if (int.TryParse(Console.ReadLine(), out int aantal))\n    Console.WriteLine(\"Geldig\");\nelse\n    Console.WriteLine(\"Ongeldig\");", "options": ["Geldig", "Een getal 0 zonder melding", "Er ontstaat altijd een exception", "Ongeldig"], "correct": [3], "feedback": "TryParse retourneert false voor abc. De else-tak wordt uitgevoerd."}, {"id": "q09", "topic": "Voorwaarden en programmalogica", "type": "single", "question": "Welke melding verschijnt?", "code": "int keuze = 2;\nif (keuze == 1)\n    Console.WriteLine(\"Uitgave\");\nelse if (keuze == 2)\n    Console.WriteLine(\"Inkomst\");\nelse\n    Console.WriteLine(\"Onbekend\");", "options": ["Uitgave", "Inkomst", "Onbekend", "Uitgave en Inkomst"], "correct": [1], "feedback": "De eerste voorwaarde is false, de tweede true. Alleen de passende tak wordt uitgevoerd."}, {"id": "q10", "topic": "Voorwaarden en programmalogica", "type": "multi", "question": "Een menukeuze is uitsluitend geldig van 1 tot en met 4. Welke waarden maken deze voorwaarde waar?", "code": "keuze >= 1 && keuze <= 4", "options": ["0", "1", "4", "5"], "correct": [1, 2], "feedback": "&& vereist dat beide voorwaarden waar zijn. De grenswaarden 1 en 4 horen bij het geldige bereik."}, {"id": "q11", "topic": "Voorwaarden en programmalogica", "type": "single", "question": "Welke voorwaarde is waar wanneer het bedrag negatief is OF wanneer de rekening geblokkeerd is?", "code": null, "options": ["bedrag < 0 && geblokkeerd", "bedrag >= 0 || geblokkeerd", "bedrag > 0 && !geblokkeerd", "bedrag < 0 || geblokkeerd"], "correct": [3], "feedback": "|| betekent OF. Minstens één van beide voorwaarden moet waar zijn."}, {"id": "q12", "topic": "Voorwaarden en programmalogica", "type": "tf", "question": "Bewering: de else-tak wordt uitgevoerd.", "code": "bool isBetaald = false;\nif (!isBetaald)\n    Console.WriteLine(\"Open\");\nelse\n    Console.WriteLine(\"Betaald\");", "options": ["Waar", "Onwaar"], "correct": [1], "feedback": "! draait de booleaanse waarde om. !false is true, dus de if-tak geeft Open weer."}, {"id": "q13", "topic": "Herhaling en loops", "type": "single", "question": "Hoe vaak wordt de tekst \"Menu\" afgedrukt?", "code": "int teller = 0;\nwhile (teller < 3)\n{\n    Console.WriteLine(\"Menu\");\n    teller++;\n}", "options": ["3 keer", "2 keer", "4 keer", "Oneindig vaak"], "correct": [0], "feedback": "De loop draait met teller 0, 1 en 2. Bij 3 is de voorwaarde false."}, {"id": "q14", "topic": "Herhaling en loops", "type": "single", "question": "Welke getallen worden achter elkaar afgedrukt?", "code": "for (int i = 1; i <= 5; i += 2)\n{\n    Console.WriteLine(i);\n}", "options": ["1, 2, 3, 4, 5", "2, 4", "1, 3, 5", "1, 3"], "correct": [2], "feedback": "De teller begint op 1, gaat telkens met 2 omhoog en 5 is inclusief."}, {"id": "q15", "topic": "Herhaling en loops", "type": "single", "question": "Wat gebeurt er als je deze loop uitvoert?", "code": "int teller = 1;\nwhile (teller <= 3)\n{\n    Console.WriteLine(teller);\n}", "options": ["Er verschijnt niets", "1, 2, 3 verschijnt", "De loop stopt automatisch bij 3", "De waarde 1 wordt steeds opnieuw afgedrukt"], "correct": [3], "feedback": "teller verandert niet. De voorwaarde blijft true en daardoor blijft de loop doorgaan, tenzij het programma van buitenaf wordt gestopt."}, {"id": "q16", "topic": "Herhaling en loops", "type": "single", "question": "Wat is de uitvoer van deze code?", "code": "int n = 0;\nwhile (n < 2)\n{\n    n++;\n    Console.WriteLine(n);\n}", "options": ["0, 1", "1, 2", "0, 1, 2", "2, 3"], "correct": [1], "feedback": "De teller wordt verhoogd voordat WriteLine wordt uitgevoerd."}, {"id": "q17", "topic": "Rekenen met C#", "type": "single", "question": "Wat is de waarde van saldo?", "code": "decimal saldo = 250m - 3 * 20m + 15m;", "options": ["4.955", "175", "205", "215"], "correct": [2], "feedback": "C# berekent eerst de vermenigvuldiging: 3 * 20 = 60. Daarna 250 - 60 + 15 = 205."}, {"id": "q18", "topic": "Rekenen met C#", "type": "single", "question": "Wat is de waarde van deel?", "code": "int deel = 23 / 5;", "options": ["4", "4,6", "5", "3"], "correct": [0], "feedback": "Beide operanden zijn int, dus C# voert integerdeling uit. Het fractionele gedeelte vervalt."}, {"id": "q19", "topic": "Rekenen met C#", "type": "tf", "question": "Bewering: na uitvoering is gemiddeld gelijk aan 2,5.", "code": "decimal gemiddeld = 5m / 2m;", "options": ["Waar", "Onwaar"], "correct": [0], "feedback": "Door de decimal-operanden is dit een decimal-deling. Het resultaat is exact 2,5."}, {"id": "q20", "topic": "Collecties en methoden", "type": "single", "question": "Welke waarde wordt afgedrukt?", "code": "int[] bedragen = { 7, 12, 4 };\nConsole.WriteLine(bedragen[1]);", "options": ["7", "3", "12", "4"], "correct": [2], "feedback": "Een array gebruikt een index vanaf nul. Index 1 is het tweede element."}, {"id": "q21", "topic": "Collecties en methoden", "type": "single", "question": "Wat wordt afgedrukt?", "code": "List<int> aantallen = new List<int> { 2, 4, 6 };\naantallen.Add(8);\nConsole.WriteLine(aantallen.Count);", "options": ["20", "4", "3", "8"], "correct": [1], "feedback": "Add voegt een element toe. Count geeft het aantal elementen, niet hun som."}, {"id": "q22", "topic": "Collecties en methoden", "type": "single", "question": "Wat wordt afgedrukt als deze methode wordt aangeroepen?", "code": "static int Totaal(int a, int b)\n{\n    return a + b;\n}\n\nConsole.WriteLine(Totaal(9, 6));", "options": ["96", "9", "6", "15"], "correct": [3], "feedback": "De methode ontvangt 9 en 6, telt ze op en geeft 15 terug via return."}]</script>
+<script>
+(() => {
+ "use strict";
+ const Q=JSON.parse(document.getElementById("question-data").textContent);
+ const TEST_ID="csharp-toets-0-nulmeting-v1";
+ const STORAGE="csharp-toets-"+TEST_ID;
+ const el=id=>document.getElementById(id);
+ const text=(tag,cls,value)=>{const a=document.createElement(tag);if(cls)a.className=cls;a.textContent=value;return a};
+ const fresh=()=>({version:1,index:0,answers:Q.map(()=>null),doubt:Q.map(()=>false),startedAt:new Date().toISOString(),submittedAt:null});
+ const validAnswer=(a,q)=>a===null || a==="unknown" || (Array.isArray(a)&&a.length>0&&new Set(a).size===a.length&&a.every(i=>Number.isInteger(i)&&i>=0&&i<q.options.length)&&(q.type==="multi"||a.length===1));
+ const restore=()=>{
+   try{const a=JSON.parse(localStorage.getItem(STORAGE)||"null");
+       if(a&&a.version===1&&Number.isInteger(a.index)&&a.index>=0&&a.index<Q.length&&Array.isArray(a.answers)&&a.answers.length===Q.length&&a.answers.every((v,i)=>validAnswer(v,Q[i]))&&Array.isArray(a.doubt)&&a.doubt.length===Q.length&&a.doubt.every(v=>typeof v==="boolean")&&typeof a.startedAt==="string"&&(a.submittedAt===null||typeof a.submittedAt==="string"))return a;
+   }catch(e){}
+   return fresh();
+ };
+ let state=restore(), storageAvailable=true, filter="all", report=null, dialogAction=null, previousFocus=null;
+ function save(){
+   try{localStorage.setItem(STORAGE,JSON.stringify(state));storageAvailable=true;}
+   catch(e){storageAvailable=false;}
+   el("storageStatus").textContent=storageAvailable?"Voortgang lokaal bewaard in deze browser.":"Voortgang blijft alleen tijdens deze sessie beschikbaar.";
+ }
+ const answered=()=>state.answers.filter(a=>a!==null).length;
+ function setChoice(index){
+   const q=Q[state.index],a=state.answers[state.index];
+   if(q.type==="multi"){
+     const arr=Array.isArray(a)?[...a]:[];
+     const pos=arr.indexOf(index);
+     if(pos>=0)arr.splice(pos,1);else arr.push(index);
+     arr.sort((a,b)=>a-b);
+     state.answers[state.index]=arr.length?arr:null;
+   }else state.answers[state.index]=[index];
+   if(state.answers[state.index]===null)state.doubt[state.index]=false;
+   save();syncSelection();
+ }
+ function syncSelection(){
+   const a=state.answers[state.index], current=state.index;
+   el("progressLabel").textContent=answered()+" van "+Q.length+" beantwoord";
+   el("progressFill").style.width=(answered()/Q.length*100)+"%";
+   el("progressTrack").setAttribute("aria-valuenow",answered());
+   el("sidebarSummary").textContent=answered()+" beantwoord · "+(Q.length-answered())+" open";
+   [...el("options").children].forEach((row,i)=>{
+      const selected=Array.isArray(a)&&a.includes(i);
+      row.classList.toggle("selected",selected);
+      row.querySelector("input").checked=selected;
+   });
+   el("unknownBtn").classList.toggle("on",a==="unknown");
+   el("unknownBtn").setAttribute("aria-pressed",a==="unknown");
+   el("doubtCheck").checked=state.doubt[current];
+   el("doubtCheck").disabled=!Array.isArray(a);
+   el("clear").disabled=a===null;
+   [...el("numbers").children].forEach((b,i)=>{
+      const a=state.answers[i];
+      b.className="qno"+(i===current?" current":"")+(Array.isArray(a)?" answered":a==="unknown"?" unknown-choice":"")+(state.doubt[i]?" doubtful":"");
+      if(i===current)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
+      b.setAttribute("aria-label","Vraag "+(i+1)+(a===null?", open":a==="unknown"?", weet ik nog niet":", beantwoord")+(state.doubt[i]?", twijfel":""));
+   });
+ }
+ function renderQuestion(focus=false){
+   const q=Q[state.index], n=state.index+1;
+   el("questionCounter").textContent="Vraag "+n+" van "+Q.length;
+   el("questionText").textContent=q.question;
+   el("formatText").textContent=q.type==="multi"?"Selecteer alle juiste antwoorden.":q.type==="tf"?"Beoordeel of deze bewering waar of onwaar is.":"Kies één antwoord.";
+   el("codeBox").hidden=!q.code;el("codeText").textContent=q.code||"";
+   el("options").replaceChildren();
+   q.options.forEach((op,i)=>{
+      const row=document.createElement("label");row.className="option";
+      const input=document.createElement("input");input.type=q.type==="multi"?"checkbox":"radio";input.name="question-"+q.id;input.value=String(i);
+      input.addEventListener("change",()=>setChoice(i));
+      row.append(input);
+      const label=text("span","option-text","");
+      if(q.type!=="tf"&&(/^(?:if \(|string\?? |bool |int |decimal |bedrag|keuze)/.test(op)||op.startsWith('"'))){label.append(text("code","",op));}
+      else label.textContent=op;
+      row.append(label,text("span","option-letter",q.type==="tf"?"":String.fromCharCode(65+i)));
+      el("options").append(row);
+   });
+   el("prev").disabled=state.index===0;
+   el("next").innerHTML=state.index===Q.length-1?'Afronden<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>':'Volgende<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
+   syncSelection();save();
+   if(focus){el("questionText").focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"});}
+ }
+ function goto(i){if(i>=0&&i<Q.length){state.index=i;renderQuestion(true)}}
+ Q.forEach((q,i)=>{const b=text("button","qno",String(i+1));b.type="button";b.addEventListener("click",()=>goto(i));el("numbers").append(b)});
+ el("prev").addEventListener("click",()=>goto(state.index-1));
+ el("next").addEventListener("click",()=>state.index===Q.length-1?confirmSubmit():goto(state.index+1));
+ el("clear").addEventListener("click",()=>{state.answers[state.index]=null;state.doubt[state.index]=false;save();syncSelection()});
+ el("unknownBtn").addEventListener("click",()=>{state.answers[state.index]=state.answers[state.index]==="unknown"?null:"unknown";state.doubt[state.index]=false;save();syncSelection()});
+ el("doubtCheck").addEventListener("change",e=>{state.doubt[state.index]=e.target.checked;save();syncSelection()});
+ function modal(title,body,button,action){
+   dialogAction=action;previousFocus=document.activeElement;el("dialogTitle").textContent=title;el("dialogText").textContent=body;el("confirmDialog").textContent=button;el("dialog").hidden=false;el("cancelDialog").focus();
+ }
+ function closeModal(){el("dialog").hidden=true;dialogAction=null;if(previousFocus)previousFocus.focus();}
+ el("cancelDialog").addEventListener("click",closeModal);
+ el("confirmDialog").addEventListener("click",()=>{const fn=dialogAction;closeModal();if(fn)fn();});
+ document.addEventListener("keydown",e=>{
+   if(!el("dialog").hidden){
+     if(e.key==="Escape"){e.preventDefault();closeModal();}
+     if(e.key==="Tab"){const a=el("cancelDialog"),b=el("confirmDialog");if(e.shiftKey&&document.activeElement===a){e.preventDefault();b.focus()}else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus()}}
+   }
+ });
+ function confirmSubmit(){
+   const open=Q.length-answered();
+   modal("Toets afronden?",open?"Je hebt nog "+open+" onbeantwoorde "+(open===1?"vraag":"vragen")+". Deze tellen niet mee als goed. Je kunt teruggaan of afronden.":"Je hebt alle vragen doorlopen. Na afronding staan de antwoorden vast en zie je meteen je resultaten.","Afronden",()=>{state.submittedAt=new Date().toISOString();save();showResults()});
+ }
+ el("submit").addEventListener("click",confirmSubmit);
+ function reset(){
+   modal("Opnieuw beginnen?","De antwoorden van deze poging worden gewist. Download eerst je rapport als je de resultaten wilt bewaren.","Opnieuw beginnen",()=>{state=fresh();filter="all";report=null;save();el("results").hidden=true;el("quiz").hidden=false;renderQuestion(true)});
+ }
+ el("reset").addEventListener("click",reset);el("restartResult").addEventListener("click",reset);
+ function matches(a,b){return Array.isArray(a)&&a.length===b.length&&a.every(v=>b.includes(v))}
+ function buildReport(){
+   const details=Q.map((q,i)=>{
+     const a=state.answers[i], correct=matches(a,q.correct), status=a===null?"niet_beantwoord":a==="unknown"?"weet_ik_niet":correct?"goed":"fout";
+     return {vraagnummer:i+1,vraag_id:q.id,kennisgebied:q.topic,vraagtype:q.type==="multi"?"meerdere_antwoorden":q.type==="tf"?"waar_onwaar":"meerkeuze",vraag:q.question,code:q.code||null,antwoordopties:q.options,gekozen_indices:Array.isArray(a)?a:null,gekozen_antwoord:Array.isArray(a)?a.map(v=>q.options[v]):a==="unknown"?["Weet ik nog niet"]:[],juiste_indices:q.correct,juiste_antwoord:q.correct.map(v=>q.options[v]),status,correct,twijfel:state.doubt[i],uitleg:q.feedback};
+   });
+   const correct=details.filter(d=>d.correct).length;
+   const topics=[...new Set(Q.map(q=>q.topic))].map(kennisgebied=>{
+     const items=details.filter(d=>d.kennisgebied===kennisgebied),good=items.filter(d=>d.correct).length;
+     return {kennisgebied,juist:good,totaal:items.length,percentage:Math.round(good/items.length*1000)/10,fout:items.filter(d=>d.status==="fout").length,weet_ik_niet:items.filter(d=>d.status==="weet_ik_niet").length,niet_beantwoord:items.filter(d=>d.status==="niet_beantwoord").length,twijfel:items.filter(d=>d.twijfel).length};
+   });
+   return {rapportversie:"1.0",toets_id:TEST_ID,toets:"C# — Toets 0: nulmeting",gestart_op:state.startedAt,afgerond_op:state.submittedAt,aantal_vragen:Q.length,aantal_juist:correct,score_percentage:Math.round(correct/Q.length*1000)/10,soort:"nulmeting",streefnorm_percentage:null,streefnorm_gehaald:null,beoordelingsregel:"Elke vraag maximaal één punt. Meerdere antwoorden zijn alleen correct bij exacte overeenkomst met de volledige juiste set. Niet beantwoord en weet ik niet: nul punten.",per_kennisgebied:topics,antwoorden_per_vraag:details};
+ }
+ const pct=x=>x.toLocaleString("nl-NL",{minimumFractionDigits:0,maximumFractionDigits:1})+"%";
+ function showResults(){
+   report=buildReport();el("quiz").hidden=true;el("results").hidden=false;
+   const r=report,s=el("summaryCard"),details=r.antwoorden_per_vraag;
+   s.replaceChildren(text("div","metric-label","Totaalscore"),text("div","metric",pct(r.score_percentage)),text("div","metric-label",r.aantal_juist+" van "+r.aantal_vragen+" vragen correct"));
+   const stats=text("div","small-stats","");
+   [["Fout",details.filter(d=>d.status==="fout").length],["Niet geweten / open",details.filter(d=>["weet_ik_niet","niet_beantwoord"].includes(d.status)).length],["Met twijfel",details.filter(d=>d.twijfel).length]].forEach(([name,val])=>{const b=text("div","stat","");b.append(text("strong","",String(val)),text("span","",name));stats.append(b)});
+   s.append(stats,text("div","result-note","Dit is jouw nulmeting, zonder slaaggrens. We gebruiken de antwoorden en twijfelmarkeringen om te bepalen waar les 1 begint."));
+   el("topicResults").replaceChildren();
+   r.per_kennisgebied.forEach(t=>{
+      const block=text("div","topic-line",""), header=text("div","topic-label","");
+      header.append(text("span","",t.kennisgebied),text("strong","",t.juist+" / "+t.totaal+" · "+pct(t.percentage)));
+      const bar=text("div","progress",""),fill=text("div","progress-fill","");fill.style.width=t.percentage+"%";bar.append(fill);block.append(header,bar);el("topicResults").append(block);
+   });
+   filter="all";renderReview();window.scrollTo({top:0,behavior:"instant"});
+ }
+ function renderReview(){
+   [...el("filters").children].forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));
+   el("reviewItems").replaceChildren();
+   const items=report.antwoorden_per_vraag.filter(d=>filter==="all"||filter==="incorrect"&&!d.correct||filter==="doubt"&&d.twijfel);
+   if(!items.length){el("reviewItems").append(text("p","empty-review","Geen vragen in dit overzicht."));return;}
+   items.forEach(item=>{
+      const box=document.createElement("details");box.className="review-item";
+      const summary=document.createElement("summary");
+      const title=text("div","review-title",item.vraag);
+      title.append(text("div","review-topic",item.kennisgebied+(item.twijfel?" · twijfel gemarkeerd":"")));
+      const status=item.status==="goed"?["good","Goed"]:item.status==="fout"?["bad","Fout"]:item.status==="weet_ik_niet"?["undone","Onbekend"]:["undone","Open"];
+      summary.append(text("span","review-num",String(item.vraagnummer).padStart(2,"0")),title,text("span","pill "+status[0],status[1]));
+      const body=text("div","review-body","");
+      if(item.code)body.append(text("pre","source",item.code));
+      body.append(text("div","answer-line","Jouw antwoord: "+(item.gekozen_antwoord.join(" / ")||"Niet beantwoord")),text("div","answer-line","Juiste antwoord: "+item.juiste_antwoord.join(" / ")),text("div","review-feedback",item.uitleg));
+      box.append(summary,body);if(!item.correct)box.open=true;
+      el("reviewItems").append(box);
+   });
+ }
+ el("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(b){filter=b.dataset.filter;renderReview()}});
+ function reportFileName(){return "CSharp-toets-0-nulmeting-resultaten-"+new Date(state.submittedAt).toISOString().slice(0,10)+".json"}
+ el("download").addEventListener("click",()=>{
+   const blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json;charset=utf-8"}),url=URL.createObjectURL(blob);
+   const link=document.createElement("a");link.href=url;link.download=reportFileName();document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ });
+ el("copyReport").addEventListener("click",async()=>{
+   const value=JSON.stringify(report,null,2);
+   try{await navigator.clipboard.writeText(value);el("copyNote").textContent="Het volledige rapport is gekopieerd.";}
+   catch(e){const area=document.createElement("textarea");area.value=value;document.body.append(area);area.style.position="fixed";area.style.opacity="0";area.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}area.remove();el("copyNote").textContent=ok?"Het volledige rapport is gekopieerd.":"Kopiëren is niet beschikbaar. Gebruik Download resultaten.";}
+ });
+ el("fullScreen").addEventListener("click",async()=>{
+   try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else{alert("Gebruik F11 in je browser om de toets op volledig scherm te openen.");}}
+   catch(e){alert("Volledig scherm is niet beschikbaar via deze knop. Gebruik F11 in je browser.");}
+ });
+ document.addEventListener("fullscreenchange",()=>{el("fullScreen").querySelector("span").textContent=document.fullscreenElement?"Volledig scherm sluiten":"Volledig scherm";});
+ save();
+ if(state.submittedAt){showResults()}else{renderQuestion()}
+})();
+</script>
+</body>
+</html>

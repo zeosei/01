@@ -1,0 +1,14 @@
+﻿C# TOETS 0 — NULMETING (22 vragen)
+Voor Opera GX, met behoud van de afgesproken toetsopmaak.
+ 
+1. Pak het ZIP-bestand uit met 'Alles uitpakken' in Windows.
+2. Open Opera GX, druk op Ctrl + O en open het uitgepakte HTML-bestand.
+3. Gebruik F11 of klik op Volledig scherm voor een groot scherm.
+4. Maak de toets zelfstandig, zonder AI, IDE of zoekmachine.
+5. Gebruik 'Weet ik nog niet' en markeer twijfel als dat van toepassing is.
+6. Klik op Toets afronden en vervolgens Download resultaten.
+7. Upload het gedownloade JSON-resultatenbestand in ChatGPT.
+
+Geen installatie, Chrome, internetverbinding of account nodig.
+Deze nulmeting heeft geen slaaggrens. Antwoorden en uitleg verschijnen pas na afronding.
+Let op: open het uitgepakte HTML-bestand, niet een opgeslagen ChatGPT-webpagina.
